@@ -32,7 +32,8 @@ export default function FinalScreen() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
             >
-                You’ll always be special to me
+                You’ll always be special to me... <br></br>
+                And The Ultimate Truth of my life!!!
             </motion.h2>
         </motion.div>
     )

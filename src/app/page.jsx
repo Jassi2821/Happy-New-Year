@@ -18,18 +18,20 @@ export default function Home() {
   ]
 
   return (
-    <div className="min-h-screen overflow-hidden"
+    <div
+      className="min-h-screen overflow-hidden"
       style={{
         background: "radial-gradient(125% 125% at 50% 10%, #050505 40%, #3f031cbb 100%)",
-      }}>
+      }}
+    >
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6 md:p-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentScreen}
-            initial={{ opacity: 0, }}
-            animate={{ opacity: 1, }}
-            exit={{ opacity: 0, }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
             {screens[currentScreen]}
@@ -41,12 +43,20 @@ export default function Home() {
       <motion.div
         initial={{ x: 100, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
-        transition={{
-          duration: 1,
-        }}
-        className="fixed bottom-4 right-4 text-sm text-white/40 pointer-events-none z-50 font-light">
-        @anujbuilds
+        transition={{ duration: 1 }}
+        className="
+          fixed bottom-4 right-4
+          text-lg md:text-lg
+          font-semibold
+          text-white/90
+          pointer-events-none
+          z-80
+          tracking-wide
+        "
+      >
+        @DadduBhola
       </motion.div>
+
     </div>
   );
 }
