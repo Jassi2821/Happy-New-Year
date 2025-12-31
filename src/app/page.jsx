@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import IntroScreen from "@/components/screens/IntroScreen";
 import ComplimentsScreen from "@/components/screens/ComplimentsScreen";
@@ -8,14 +8,32 @@ import MessageScreen from "@/components/screens/MessageScreen";
 import FinalScreen from "@/components/screens/FinalScreen";
 
 export default function Home() {
-  const [currentScreen, setCurrentScreen] = useState(0)
+  const [currentScreen, setCurrentScreen] = useState(0);
+  const audioRef = useRef(null);
+
+  // 🔊 Intro button se call hoga
+  const startMusic = () => {
+  if (!audioRef.current) return;
+
+  const audio = audioRef.current;
+
+  audio.currentTime = 15;   // 🔥 15 seconds skip
+  audio.volume = 0.5;
+
+  audio.play().catch(() => {});
+};
+
 
   const screens = [
-    <IntroScreen key="intro" onNext={() => setCurrentScreen(1)} />,
+    <IntroScreen
+      key="intro"
+      onNext={() => setCurrentScreen(1)}
+      onStartMusic={startMusic}   // 👈 बस यही नया prop
+    />,
     <ComplimentsScreen key="compliments" onNext={() => setCurrentScreen(2)} />,
     <MessageScreen key="message" onNext={() => setCurrentScreen(3)} />,
     <FinalScreen key="final" />,
-  ]
+  ];
 
   return (
     <div
@@ -24,6 +42,14 @@ export default function Home() {
         background: "radial-gradient(125% 125% at 50% 10%, #050505 40%, #3f031cbb 100%)",
       }}
     >
+
+      {/* 🎵 AUDIO – ROOT LEVEL (destroy nahi hoga) */}
+      <audio
+        ref={audioRef}
+        src="/audio/music.mp3"
+        loop
+        preload="auto"
+      />
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6 md:p-6">
         <AnimatePresence mode="wait">
